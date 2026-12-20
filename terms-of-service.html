@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+ * @File Name: Terms of Service - Terms & Conditions Page
+ * @project: FB2Mate - Facebook Video Downloader
+ * @author: Saieed Rahman
+ * @copyright: SidMan Labs 2027
+ * @description: Terms of Service page — sets out the rules, usage conditions and disclaimers for using the FB2Mate website.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FB2Mate Terms of Service - Read our terms and conditions." />
+    <meta name="robots" content="index, follow" />
+    <title>Terms of Service | FB2Mate</title>
+    <link rel="canonical" href="https://fb2mate.rf.gd/terms-of-service" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1877F2;
+            --primary-2: #0D5FD1;
+            --bg: #F5F7FC;
+            --surface: #FFFFFF;
+            --text: #101828;
+            --text-dim: #5C6478;
+            --border: #E4E9F7;
+            --radius-lg: 22px;
+            --shadow-soft: 0 4px 20px rgba(30,50,110,0.06);
+            --error: #E1364D;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, rgba(255,255,255,0.95) 100%);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.95) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        
+        .header-brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .header-brand-name {
+            font-weight: 800;
+            font-size: 17px;
+            background: linear-gradient(120deg, var(--primary), var(--primary-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        
+        h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+            color: var(--text);
+            font-weight: 800;
+        }
+        
+        .last-updated {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 24px;
+            margin: 40px 0 20px 0;
+            color: var(--text);
+            font-weight: 700;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        h3 {
+            font-size: 16px;
+            margin: 24px 0 12px 0;
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+        
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+            color: var(--text-dim);
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background: rgba(24,119,242,0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background: rgba(225,54,77,0.1);
+            border-left: 4px solid var(--error);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 40px 24px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-2);
+            text-decoration: underline;
+        }
+        
+        .footer-text {
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="header-brand">
+            <div class="header-brand-mark"><i class="fas fa-video"></i></div>
+            <span class="header-brand-name">FB2Mate</span>
+        </a>
+    </div>
+    
+    <div class="container">
+        <h1>Terms of Service</h1>
+        <div class="last-updated">Last Updated: July 12, 2026</div>
+        
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing and using FB2Mate ("Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
+        
+        <h2>2. Use License</h2>
+        <p>Permission is granted to temporarily download one copy of the materials (information or software) on FB2Mate for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+        <ul>
+            <li>Modify or copy the materials</li>
+            <li>Use the materials for any commercial purpose or for any public display</li>
+            <li>Attempt to decompile or reverse engineer any software contained on FB2Mate</li>
+            <li>Remove any copyright or other proprietary notations from the materials</li>
+            <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
+        </ul>
+        
+        <h2>3. Disclaimer</h2>
+        <div class="highlight">
+            <strong>Non-Affiliation:</strong> FB2Mate is independently operated and is not affiliated with, endorsed by, or connected to Facebook, Meta Platforms Inc., or any of their subsidiaries or affiliates.
+        </div>
+        
+        <p>The materials on FB2Mate are provided on an 'as is' basis. FB2Mate makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+        
+        <h2>4. Limitations</h2>
+        <p>In no event shall FB2Mate or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on FB2Mate, even if FB2Mate or an authorized representative has been notified orally or in writing of the possibility of such damage.</p>
+        
+        <h2>5. Accuracy of Materials</h2>
+        <p>The materials appearing on FB2Mate could include technical, typographical, or photographic errors. FB2Mate does not warrant that any of the materials on its website are accurate, complete, or current. FB2Mate may make changes to the materials contained on its website at any time without notice.</p>
+        
+        <h2>6. Materials and Links</h2>
+        <p>FB2Mate has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by FB2Mate of the site. Use of any such linked website is at the user's own risk.</p>
+        
+        <h2>7. Modifications</h2>
+        <p>FB2Mate may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.</p>
+        
+        <h2>8. Governing Law</h2>
+        <p>These terms and conditions are governed by and construed in accordance with the laws of Qatar, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.</p>
+        
+        <h2>9. User Responsibilities</h2>
+        <p>When using FB2Mate, you agree to:</p>
+        <ul>
+            <li>Comply with all applicable laws and regulations</li>
+            <li>Respect intellectual property rights of Facebook and content creators</li>
+            <li>Use the service only for personal, non-commercial purposes</li>
+            <li>Not engage in any form of abuse, harassment, or illegal activity</li>
+            <li>Not attempt to circumvent security measures</li>
+        </ul>
+        
+        <div class="warning">
+            <strong>⚠️ Copyright Notice:</strong> Please be aware that downloading content may violate copyright laws in your jurisdiction. You are responsible for ensuring your use complies with applicable laws.
+        </div>
+        
+        <h2>10. Limitation of Use</h2>
+        <p>This service is intended for downloading videos that are:</p>
+        <ul>
+            <li>Publicly accessible on Facebook</li>
+            <li>Personally created by you</li>
+            <li>Shared with your permission</li>
+            <li>Not subject to copyright restrictions</li>
+        </ul>
+        
+        <h2>11. Liability Limitation</h2>
+        <p>In no circumstance shall FB2Mate, its officers, directors, employees, or agents be liable for any indirect, incidental, special, consequential, or punitive damages resulting from any use of or inability to use the materials and services on this website.</p>
+        
+        <h2>12. Contact Information</h2>
+        <p>If you have any questions about these Terms of Service, please contact us at:</p>
+        <p><strong>Email:</strong> support@fb2mate.rf.gd</p>
+        <p><strong>Address:</strong> FB2Mate, Doha, Qatar</p>
+        
+        <h2>13. Entire Agreement</h2>
+        <p>These Terms of Service constitute the entire agreement between you and FB2Mate regarding the use of the website and supersede all prior and concurrent agreements, whether written or oral, relating to such subject matter.</p>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-links">
+            <a href="/">Bengali</a>
+            <a href="/en/">English</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/">Contact</a>
+        </div>
+        <div class="footer-text">
+            © <span id="year"></span> FB2Mate | Powered by: <a href="https://sidmansolution.com" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">SidMan Solution</a>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

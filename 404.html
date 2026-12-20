@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+ * @File Name: 404 - Page Not Found
+ * @project: FB2Mate - Facebook Video Downloader
+ * @author: Saieed Rahman
+ * @copyright: SidMan Labs 2027
+ * @description: Custom 404 error page — shown when a requested page does not exist, with a link back to the FB2Mate homepage.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | FB2Mate</title>
+    <meta name="description" content="Oops! The page you're looking for doesn't exist. Return to FB2Mate and download Facebook videos." />
+    <meta name="robots" content="noindex, follow" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1877F2;
+            --primary-2: #0D5FD1;
+            --bg: #F5F7FC;
+            --surface: #FFFFFF;
+            --text: #101828;
+            --text-dim: #5C6478;
+            --border: #E4E9F7;
+            --radius-lg: 22px;
+            --shadow-soft: 0 4px 20px rgba(30,50,110,0.06);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, rgba(255,255,255,0.95) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border);
+        }
+        
+        .error-icon {
+            font-size: 80px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .description {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2,0.7,0.3,1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: white;
+            box-shadow: 0 8px 18px -4px rgba(24,119,242,0.45);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -6px rgba(24,119,242,0.55);
+        }
+        
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--primary);
+            border: 1.5px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(24,119,242,0.05);
+        }
+        
+        .helpful-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .helpful-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            letter-spacing: 0.8px;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .link-item {
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .link-item:hover {
+            background: rgba(24,119,242,0.08);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 24px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            .error-icon {
+                font-size: 60px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <h1>404</h1>
+        <div class="subtitle">Page Not Found</div>
+        
+        <div class="description">
+            Oops! It looks like the page you're trying to access doesn't exist or has been moved. Don't worry, we're here to help!
+        </div>
+        
+        <div class="cta-buttons">
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+            <a href="/en/" class="btn btn-secondary">
+                <i class="fas fa-redo"></i>
+                English Version
+            </a>
+        </div>
+        
+        <div class="helpful-links">
+            <div class="helpful-title">Quick Links</div>
+            <div class="links-grid">
+                <a href="/" class="link-item">
+                    <i class="fas fa-home"></i>
+                    Bengali
+                </a>
+                <a href="/en/" class="link-item">
+                    <i class="fas fa-globe"></i>
+                    English
+                </a>
+                <a href="/" class="link-item">
+                    <i class="fas fa-circle-question"></i>
+                    FAQ
+                </a>
+                <a href="/" class="link-item">
+                    <i class="fas fa-envelope"></i>
+                    Contact
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
