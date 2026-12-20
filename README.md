@@ -4,7 +4,7 @@
 
 **FB2Mate** is a fast, free Facebook video downloader — save public Facebook videos, Reels and Stories in HD up to 1080p where available. It comes with a full **Admin Panel**, a **REST API** and a **standalone Telegram Bot** (with its own admin panel) in a single codebase.
 
-<p>
+<p align="center">
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Version-2.0-1877F2?style=for-the-badge" alt="Version">
