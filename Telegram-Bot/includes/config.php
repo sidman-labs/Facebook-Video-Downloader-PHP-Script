@@ -8,8 +8,8 @@
  */
 
 // ── Bot identity ─────────────────────────────────────────────────────────────
-define('TG_BOT_TOKEN',    '8985051540:AAFcuR_N1O4qoTCetF5kS9eoEtPlQRoo2hM');   // BotFather token
-define('TG_BOT_USERNAME', 'fb2mate_bot');
+define('TG_BOT_TOKEN',    'YOUR_TELEGRAM_BOT_API_KEY');   // BotFather token
+define('TG_BOT_USERNAME', 'USERNAME');
 
 // ── Bot's own database (does NOT touch the website database) ─────────────────
 define('TG_DB_HOST', 'localhost');
