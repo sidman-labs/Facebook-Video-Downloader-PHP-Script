@@ -55,12 +55,12 @@
   <br><em>Website administration and analytics dashboard</em>
 </p>
 
-### Telegram Bot & Bot Admin Panel (`/tg/`)
+### Telegram Bot & Bot Admin Panel (`/Telegram-Bot/`)
 - **Standalone bot** — completely independent from the website (own config, own database, own extractors, own admin login)
 - Send a **Facebook** link (videos, Reels, Stories, fb.watch) **or an Instagram link** (posts, Reels, IGTV) to the bot, choose **HD / SD**, and receive the video in Telegram
 
 <p align="center">
-  <img src="tg/assets/bot-screenshot.png" alt="FB2Mate Telegram bot chat and bot profile" width="720">
+  <img src="Telegram-Bot/assets/bot-screenshot.png" alt="FB2Mate Telegram bot chat and bot profile" width="720">
   <br><em>Send a video link to the bot and choose a quality</em>
 </p>
 
@@ -74,7 +74,7 @@
 - **DB Setup** — bot DB connection status, create/fix tables, clear command logs
 
 <p align="center">
-  <img src="tg/assets/admin-panel-screenshot.png" alt="FB2Mate Telegram bot admin dashboard" width="100%">
+  <img src="Telegram-Bot/assets/admin-panel-screenshot.png" alt="FB2Mate Telegram bot admin dashboard" width="100%">
   <br><em>Dedicated dashboard for bot users, links and downloads</em>
 </p>
 
@@ -123,7 +123,7 @@ v2/
 ├── uploads/                   # Uploaded images (popup, ads, logo, OG) — script execution blocked
 ├── bin/                       # Developer tools (lint.php) — blocked from web
 │
-├── tg/                        # Telegram Bot — standalone module
+├── Telegram-Bot/                        # Telegram Bot — standalone module
 │   ├── bot.php                # Webhook handler (uses its own extractor, no website API)
 │   ├── includes/
 │   │   ├── config.php         # TG_* — bot token, bot DB, bot admin login, paths
@@ -178,7 +178,7 @@ v2/
         └── footer.php         # Shared footer
 ```
 
-> **Two separate panels:** the website admin (`/admin/`) manages the site, and the bot admin (`/tg/admin/`) manages the Telegram bot. They use **different logins, sessions and databases** — neither depends on the other.
+> **Two separate panels:** the website admin (`/admin/`) manages the site, and the bot admin (`/Telegram-Bot/admin/`) manages the Telegram bot. They use **different logins, sessions and databases** — neither depends on the other.
 
 ---
 
@@ -200,16 +200,16 @@ define('DB_NAME', 'fb2mate');     // website database (auto-created if missing)
 4. Open `http://localhost/fb/v2/` — the database and all tables are created automatically on first load.
    - Optional: open `http://localhost/fb/v2/admin/database/init_db.php` to force-install tables & defaults.
 5. Login to the website admin: `http://localhost/fb/v2/admin/`
-6. (Optional, for the Telegram bot) edit `tg/includes/config.php` and open `http://localhost/fb/v2/tg/admin/`
+6. (Optional, for the Telegram bot) edit `Telegram-Bot/includes/config.php` and open `http://localhost/fb/v2/Telegram-Bot/admin/`
 
 ### Shared Hosting (cPanel)
 
 1. Upload the `v2` files to `public_html` (or a subfolder).
 2. Create a MySQL database and user in cPanel, then put the credentials in `includes/config.php`.
-   - For the bot, create a **separate** database (e.g. `fbtomate_bot`) and put its credentials in `tg/includes/config.php`.
-3. Make sure `uploads/`, `tg/cache/` and `tg/includes/logs/` are writable (permission `755` or `775`).
+   - For the bot, create a **separate** database (e.g. `fbtomate_bot`) and put its credentials in `Telegram-Bot/includes/config.php`.
+3. Make sure `uploads/`, `Telegram-Bot/cache/` and `Telegram-Bot/includes/logs/` are writable (permission `755` or `775`).
 4. Visit `https://yourdomain.com/admin/database/init_db.php` once, then **delete** the `admin/database/` folder and `setup_admin.php` if not needed.
-5. Login at `https://yourdomain.com/admin/` (website) and `https://yourdomain.com/tg/admin/` (bot).
+5. Login at `https://yourdomain.com/admin/` (website) and `https://yourdomain.com/Telegram-Bot/admin/` (bot).
 
 ### Default Admin Logins
 
@@ -222,14 +222,14 @@ define('DB_NAME', 'fb2mate');     // website database (auto-created if missing)
 
 > **Important:** Change the default password immediately from **Admin → Site Settings → Change Admin Password**. You can also manage admin accounts from `/setup_admin.php` (protected by admin login or the `SETUP_KEY` constant inside that file).
 
-**Telegram Bot Admin** — `http://localhost/fb/v2/tg/admin/`
+**Telegram Bot Admin** — `http://localhost/fb/v2/Telegram-Bot/admin/`
 
 | Field | Value |
 |---|---|
 | Username | `tgadmin` |
 | Password | `tgadmin123` |
 
-> **Important:** Change `TG_ADMIN_USER` / `TG_ADMIN_PASS` in `tg/includes/config.php` before going live.
+> **Important:** Change `TG_ADMIN_USER` / `TG_ADMIN_PASS` in `Telegram-Bot/includes/config.php` before going live.
 
 ---
 
@@ -256,7 +256,7 @@ define('ADMIN_PASSWORD', 'admin123'); // change after first login
 define('SESSION_TIMEOUT', 7200);      // website admin session timeout in seconds
 ```
 
-### `tg/includes/config.php` — Telegram Bot (standalone)
+### `Telegram-Bot/includes/config.php` — Telegram Bot (standalone)
 
 ```php
 // Bot identity
@@ -290,9 +290,9 @@ define('TG_SESSION_TIMEOUT', 7200);
 | Website Admin Login | `/admin/` |
 | Website Admin Dashboard | `/admin/dashboard.php` |
 | Website Admin Users | `/setup_admin.php` |
-| Bot Admin Login | `/tg/admin/` |
-| Bot Admin Dashboard | `/tg/admin/dashboard.php` |
-| Telegram Webhook | `/tg/bot.php` |
+| Bot Admin Login | `/Telegram-Bot/admin/` |
+| Bot Admin Dashboard | `/Telegram-Bot/admin/dashboard.php` |
+| Telegram Webhook | `/Telegram-Bot/bot.php` |
 | API | `/api/v1.php?url={facebook_url}` |
 | Contact | `/contact.html` |
 | Privacy Policy | `/privacy-policy.html` |
@@ -347,7 +347,7 @@ curl "https://fb2mate.rf.gd/api/v1.php?url=https://www.facebook.com/watch/?v=123
 
 ## Telegram Bot
 
-The bot is **fully standalone** — it uses its own config (`tg/includes/config.php`), its own database (`TG_DB_NAME`), its own extractors (`tg/includes/extractor.php` for Facebook, `tg/includes/instagram.php` for Instagram) and its own admin panel (`tg/admin/`). It does **not** call the website's API or read the website's config/database.
+The bot is **fully standalone** — it uses its own config (`Telegram-Bot/includes/config.php`), its own database (`TG_DB_NAME`), its own extractors (`Telegram-Bot/includes/extractor.php` for Facebook, `Telegram-Bot/includes/instagram.php` for Instagram) and its own admin panel (`Telegram-Bot/admin/`). It does **not** call the website's API or read the website's config/database.
 
 ### Supported links
 
@@ -360,20 +360,20 @@ The bot is **fully standalone** — it uses its own config (`tg/includes/config.
 
 ### Setup
 
-1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token into `tg/includes/config.php` → `TG_BOT_TOKEN`.
-2. Set your bot database credentials in `tg/includes/config.php` → `TG_DB_*`.
+1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token into `Telegram-Bot/includes/config.php` → `TG_BOT_TOKEN`.
+2. Set your bot database credentials in `Telegram-Bot/includes/config.php` → `TG_DB_*`.
 3. Set the webhook:
 
 ```text
-https://api.telegram.org/bot<TG_BOT_TOKEN>/setWebhook?url=https://yourdomain.com/tg/bot.php
+https://api.telegram.org/bot<TG_BOT_TOKEN>/setWebhook?url=https://yourdomain.com/Telegram-Bot/bot.php
 ```
 
 4. Send a **Facebook** or **Instagram** video link to the bot — it replies with **HD / SD** buttons.
-5. Ensure `tg/cache/` and `tg/includes/logs/` exist and are writable (`755`). The bot tables (`tg_users`, `tg_pasted_links`, `tg_downloads`, `tg_commands`) are created automatically on first run — or import `tg/admin/database/schema.sql`, open `/tg/admin/database/init_db.php` once, or use `/tg/admin/db-setup.php` → **Create / Fix Tables**.
+5. Ensure `Telegram-Bot/cache/` and `Telegram-Bot/includes/logs/` exist and are writable (`755`). The bot tables (`tg_users`, `tg_pasted_links`, `tg_downloads`, `tg_commands`) are created automatically on first run — or import `Telegram-Bot/admin/database/schema.sql`, open `/Telegram-Bot/admin/database/init_db.php` once, or use `/Telegram-Bot/admin/db-setup.php` → **Create / Fix Tables**.
 
 ### Bot Admin Panel
 
-Open `https://yourdomain.com/tg/admin/` and login with `TG_ADMIN_USER` / `TG_ADMIN_PASS`:
+Open `https://yourdomain.com/Telegram-Bot/admin/` and login with `TG_ADMIN_USER` / `TG_ADMIN_PASS`:
 
 - **Dashboard** — bot users, downloads, links, 14-day chart, top users
 - **Bot Users** — users, languages, joined, last seen
@@ -400,7 +400,7 @@ Open `https://yourdomain.com/tg/admin/` and login with `TG_ADMIN_USER` / `TG_ADM
 
 ### Bot UI
 
-- **Input-bar command menu** — the bot registers the full command list (`setMyCommands`: start, fb, insta, help, about, donate, cancel) and sets the menu button to the command list (`setChatMenuButton`, automatically once per day, or manually via `/tg/admin/db-setup.php` → **Register Command Menu**).
+- **Input-bar command menu** — the bot registers the full command list (`setMyCommands`: start, fb, insta, help, about, donate, cancel) and sets the menu button to the command list (`setChatMenuButton`, automatically once per day, or manually via `/Telegram-Bot/admin/db-setup.php` → **Register Command Menu**).
 - **Reply keyboard** — 3 buttons under the message input: top row `Facebook` · `Instagram`, bottom row `How to Use` (resizable, persistent).
 - **Inline keyboard** — HD / SD download buttons attached to the extracted video card; `/donate` uses inline Stars + PayPal buttons.
 - **Payments** — Telegram Stars invoices are handled via `pre_checkout_query` and `successful_payment` updates.
@@ -409,7 +409,7 @@ Open `https://yourdomain.com/tg/admin/` and login with `TG_ADMIN_USER` / `TG_ADM
 
 ## Security Notes
 
-- Passwords are stored with `password_hash()` (bcrypt) for website admins; the bot admin uses credentials defined in `tg/includes/config.php`.
+- Passwords are stored with `password_hash()` (bcrypt) for website admins; the bot admin uses credentials defined in `Telegram-Bot/includes/config.php`.
 - All admin forms (website & bot) are protected with CSRF tokens.
 - Website and bot sessions are separate (`PHPSESSID` vs `fb2mate_bot_admin`) and expire after their configured timeout (default 2 hours).
 - `includes/`, `bin/` and script files inside `uploads/` are blocked by `.htaccess`.
@@ -425,9 +425,9 @@ Open `https://yourdomain.com/tg/admin/` and login with `TG_ADMIN_USER` / `TG_ADM
 |---|---|
 | "Database connection failed" (website) | Check `DB_HOST / DB_USER / DB_PASS / DB_NAME` in `includes/config.php` |
 | Website admin login fails | Run `admin/database/init_db.php`, then login with `admin` / `admin123` |
-| "Database not connected" (bot panel) | Check `TG_DB_HOST / TG_DB_USER / TG_DB_PASS / TG_DB_NAME` in `tg/includes/config.php`; open `/tg/admin/db-setup.php` → **Create / Fix Tables** |
-| Bot admin login fails | Use `TG_ADMIN_USER` / `TG_ADMIN_PASS` from `tg/includes/config.php` (`tgadmin` / `tgadmin123` by default) |
-| Bot doesn't reply on Telegram | Check the webhook (`broadcast.php` → Bot Status), `tg/includes/logs/errors.log`, and that outbound HTTPS works |
+| "Database not connected" (bot panel) | Check `TG_DB_HOST / TG_DB_USER / TG_DB_PASS / TG_DB_NAME` in `Telegram-Bot/includes/config.php`; open `/Telegram-Bot/admin/db-setup.php` → **Create / Fix Tables** |
+| Bot admin login fails | Use `TG_ADMIN_USER` / `TG_ADMIN_PASS` from `Telegram-Bot/includes/config.php` (`tgadmin` / `tgadmin123` by default) |
+| Bot doesn't reply on Telegram | Check the webhook (`broadcast.php` → Bot Status), `Telegram-Bot/includes/logs/errors.log`, and that outbound HTTPS works |
 | Sitemap / Robots not saving | Make the project root writable (or generate the files manually) |
 | Popup / Ads not showing | Enable them in the admin panel, and check the DB settings tables exist |
 | API returns 401 | Call from the same domain or send a valid API key header |
